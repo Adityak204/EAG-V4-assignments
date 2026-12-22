@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineAgent — Movie Q&amp;A Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <h1>CineAgent</h1>
+    </div>
+    <p class="tagline">Ask about upcoming movies — watch the agent think, step by step.</p>
+  </header>
+
+  <main class="layout">
+    <!-- Box 1: collect user query -->
+    <section class="panel query-panel" aria-label="Your question">
+      <div class="panel-title">Your question</div>
+      <textarea
+        id="query"
+        rows="3"
+        placeholder='e.g. When is "Avengers: Doomsday" releasing?'
+        autocomplete="off"
+      ></textarea>
+      <div class="controls">
+        <button id="ask" class="btn primary">Ask</button>
+        <button id="clear" class="btn ghost">New conversation</button>
+        <span id="status" class="status" aria-live="polite"></span>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip">When is "Avengers: Doomsday" releasing?</button>
+        <button class="chip">Which upcoming sci-fi movie is releasing closest to today?</button>
+        <button class="chip">Is "The Odyssey" available to watch in India?</button>
+        <button class="chip">Can I watch "Avatar: Fire and Ash" in India within a budget of 500 INR?</button>
+      </div>
+    </section>
+
+    <!-- Box 2: agent steps -->
+    <section class="panel steps-panel" aria-label="Agent steps">
+      <div class="panel-title-row">
+        <div class="panel-title">Agent steps</div>
+        <div id="run-meta" class="run-meta"></div>
+      </div>
+      <div id="steps" class="steps">
+        <div class="empty-state" id="empty-state">
+          <svg class="empty-icon" width="28" height="28" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <p>The reasoning chain will appear here.</p>
+          <p class="muted">Each LLM call, tool call and tool result is shown as it happens.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    FastAPI · Gemini · DuckDuckGo search · logs saved in <code>logs/</code>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
