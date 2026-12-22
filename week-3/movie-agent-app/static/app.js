@@ -221,6 +221,27 @@ chipsEl.addEventListener("click", (e) => {
   queryEl.focus();
 });
 
+// ---- dark mode toggle (theme applied pre-paint by the inline head script) ----
+const themeToggleEl = document.getElementById("theme-toggle");
+
+themeToggleEl.addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) { /* storage unavailable — theme still applies for this page */ }
+});
+
+// Follow OS theme changes live until the user picks a theme explicitly.
+try {
+  if (!localStorage.getItem("theme")) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+    });
+  }
+} catch (e) { /* ignore */ }
+
 // Warn before losing an in-flight run.
 window.addEventListener("beforeunload", (e) => {
   if (running) {
