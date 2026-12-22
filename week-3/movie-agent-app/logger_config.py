@@ -7,8 +7,11 @@ Three destinations:
   3. logs/transcripts/run_<id>.md          — human-readable full conversation
                                              per run, for the LMS submission
 
-On app shutdown, finalize_session() writes logs/transcripts/session_summary.md
-covering every run of that app session and flushes all handlers.
+On app startup, reset_logs() wipes everything from the previous run
+(app.log, agent_runs.jsonl, transcripts) so logs only ever cover the
+current session. On app shutdown, finalize_session() writes
+logs/transcripts/session_summary.md covering every run of that app
+session and flushes all handlers.
 """
 
 import json
@@ -56,6 +59,32 @@ logger = _setup_logging()
 
 def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
+
+
+def reset_logs() -> None:
+    """Wipe all logs from previous runs — called on every app startup.
+
+    Clears logs/app.log (and its rotated backups), logs/agent_runs.jsonl,
+    and every markdown file under logs/transcripts/ (run transcripts and
+    session summaries). Keeps the directory structure (.gitkeep) intact.
+    """
+    for path in (LOG_DIR / "app.log", EVENT_LOG):
+        try:
+            path.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+    for backup in LOG_DIR.glob("app.log.*"):
+        try:
+            backup.unlink()
+        except OSError:
+            pass
+    for md in TRANSCRIPT_DIR.glob("*.md"):
+        try:
+            md.unlink()
+        except OSError:
+            pass
+    _session_runs.clear()
+    logger.info("Previous logs wiped; starting a fresh session.")
 
 
 def log_event(run_id: str, session_id: str, event_type: str, payload: dict) -> None:

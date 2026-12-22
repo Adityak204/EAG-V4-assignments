@@ -63,7 +63,7 @@ Shared helper: `web_search()` wraps the `ddgs` metasearch library
 - `Is "The Odyssey" available to watch in India?` → `check_availability`
 - `Can I watch "Avatar: Fire and Ash" in India within a budget of 500 INR?` → `check_availability_within_budget`
 
-## Logs (persisted after the app closes)
+## Logs (fresh every startup)
 
 | File | Contents |
 |---|---|
@@ -72,9 +72,12 @@ Shared helper: `web_search()` wraps the `ddgs` metasearch library
 | `logs/transcripts/run_<id>.md` | Full conversation per run: query → LLM responses → tool calls → results → answer |
 | `logs/transcripts/session_summary.md` | Written on shutdown: every run of that app session |
 
-All files are written incrementally, so nothing is lost if the app is closed
-or crashes. On graceful shutdown the session summary is written and all
-handlers are flushed.
+On every startup the app wipes all previous logs, transcripts and the old
+session summary (`reset_logs()` in `logger_config.py`), so the `logs/`
+directory only ever contains the current session. Within a session, files
+are written incrementally, so nothing is lost if the app is closed or
+crashes. On graceful shutdown the session summary is written and all
+handlers are flushed — it will be wiped again on the next startup.
 
 ## Project layout
 
@@ -83,9 +86,9 @@ movie-agent-app/
 ├── main.py             # FastAPI: SSE endpoint + static file serving
 ├── agent.py            # agentic loop (LLM calls, history, parsing, events)
 ├── tools.py            # 4 custom tools + schemas + web_search helper
-├── logger_config.py    # logging + JSONL events + transcripts + shutdown flush
+├── logger_config.py    # logging + JSONL events + transcripts + startup wipe
 ├── static/             # index.html, style.css, app.js (two-box UI)
-├── logs/               # persisted logs (see table above)
+├── logs/               # current-session logs only (wiped at startup)
 ├── pyproject.toml      # uv-managed dependencies
 └── .env.example        # GEMINI_API_KEY, GEMINI_MODEL, THROTTLE_SECONDS
 ```

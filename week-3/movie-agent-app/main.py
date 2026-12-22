@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from agent import has_api_key, run_agent
-from logger_config import finalize_session, logger
+from logger_config import finalize_session, logger, reset_logs
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -27,6 +27,7 @@ STATIC_DIR = BASE_DIR / "static"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    reset_logs()  # wipe logs/transcripts from previous runs — fresh session only
     logger.info("CineAgent starting up (Gemini key configured: %s)", has_api_key())
     yield
     # App is closing — flush logs and write the session summary.
