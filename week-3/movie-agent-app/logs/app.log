@@ -1,0 +1,17 @@
+2026-12-23 00:27:59 | INFO    | Previous logs wiped; starting a fresh session.
+2026-12-23 00:27:59 | INFO    | CineAgent starting up (Gemini key configured: True)
+2026-12-23 00:28:45 | INFO    | Run 20261223_002845_1a15bc | session=s_nfidw38xmxz2gtph | query='When is Jumanji: Open World being released? And will it be available in Bangalore movie halls?'
+2026-12-23 00:28:45 | INFO    | [20261223_002845_1a15bc] LLM call #1 (prompt: 3051 chars)
+2026-12-23 00:29:28 | INFO    | [20261223_002845_1a15bc] LLM response #1: {"tool_name": "get_release_date", "tool_arguments": {"movie_title": "Jumanji: Open World"}}
+2026-12-23 00:29:28 | INFO    | [20261223_002845_1a15bc] Tool call: get_release_date({'movie_title': 'Jumanji: Open World'})
+2026-12-23 00:29:30 | INFO    | [20261223_002845_1a15bc] Tool result: {"movie": "Jumanji: Open World", "date_candidates": ["November 11, 2025", "December 12, 2026", "25 December 2026", "Jul 28, 2026", "Jul 29, 2026"], "results": [{"title": "Jumanji: Open World - Wikipedia", "url": "https://en.wikipedia.org/wiki/Jumanji:_Open_World", "snippet": "Principal photography b
+2026-12-23 00:29:30 | INFO    | [20261223_002845_1a15bc] LLM call #2 (prompt: 5445 chars)
+2026-12-23 00:29:51 | INFO    | [20261223_002845_1a15bc] LLM response #2: {"tool_name": "check_availability", "tool_arguments": {"movie_title": "Jumanji: Open World", "location": "Bangalore"}}
+2026-12-23 00:29:51 | INFO    | [20261223_002845_1a15bc] Tool call: check_availability({'movie_title': 'Jumanji: Open World', 'location': 'Bangalore'})
+2026-12-23 00:29:53 | INFO    | [20261223_002845_1a15bc] Tool result: {"movie": "Jumanji: Open World", "location": "Bangalore", "results": [{"title": "Jumanji: Open World Movie Booking in Bengaluru: Advance Booking Date, Show Timings & FDFS · TicketRadar", "url": "/go/v1/AZZary52ExR7ayrIdAE_0VRnDOpxGFFOAyHrL8LFgCxqZbfZQWwERLMUw90o1mrQmlmB_aHYEwdwi5TwWuhpRzJBysCyXe9kTO
+2026-12-23 00:29:53 | INFO    | [20261223_002845_1a15bc] LLM call #3 (prompt: 7613 chars)
+2026-12-23 00:30:09 | INFO    | [20261223_002845_1a15bc] LLM response #3: {"answer": "Jumanji: Open World is scheduled for theatrical release in the United States on December 25, 2026, and in India on December 31, 2026. Yes, it will be available in movie halls across Bangalore (such as Gopalan Cinemas Arcade Mall on Mysore Road) starting December 31, 2026."}
+2026-12-23 00:30:09 | INFO    | [20261223_002845_1a15bc] Final answer: Jumanji: Open World is scheduled for theatrical release in the United States on December 25, 2026, and in India on December 31, 2026. Yes, it will be available in movie halls across Bangalore (such as Gopalan Cinemas Arcade Mall on Mysore Road) starting December 31, 2026.
+2026-12-23 00:30:09 | INFO    | [20261223_002845_1a15bc] Transcript saved to /Users/aditya/Documents/self_learning/EAG-V4-assignments/week-3/movie-agent-app/logs/transcripts/run_20261223_002845_1a15bc.md
+2026-12-23 00:32:41 | INFO    | Session summary written to /Users/aditya/Documents/self_learning/EAG-V4-assignments/week-3/movie-agent-app/logs/transcripts/session_summary.md
+2026-12-23 00:32:41 | INFO    | All log handlers flushed; app closed.
