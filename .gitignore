@@ -8,3 +8,6 @@ __pycache__/
 #Ignore these .md files
 PLAN.md
 assignment.md
+
+#Ignore .mov files
+*.mov
