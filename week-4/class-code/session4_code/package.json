@@ -1,0 +1,10 @@
+{
+  "name": "eagv4-session4-gst",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.0.0"
+  }
+}
