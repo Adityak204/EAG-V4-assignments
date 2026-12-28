@@ -11,3 +11,6 @@ assignment.md
 
 #Ignore .mov files
 *.mov
+
+#week4: tickets.json
+tickets.json
