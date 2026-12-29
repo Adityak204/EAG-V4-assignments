@@ -10,6 +10,7 @@ import json
 import re
 import sys
 from pathlib import Path
+# import pdb
 
 from dotenv import load_dotenv
 from google import genai
@@ -53,6 +54,7 @@ async def run_agent(client: Client, question: str, approve=ask_person, max_steps
     print(f"\nUser: {question}")
     llm = genai.Client()
     tools = {t.name: t for t in (await client.list_tools()).tools}  # 1. discovery
+    # pdb.set_trace()
     config = types.GenerateContentConfig(
         system_instruction=SYSTEM,
         temperature=0,
@@ -60,10 +62,13 @@ async def run_agent(client: Client, question: str, approve=ask_person, max_steps
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),  # we run the loop
     )
     contents = [types.Content(role="user", parts=[types.Part(text=question)])]
+    # pdb.set_trace()
 
     for _ in range(max_steps):
         response = await ask_llm(llm, contents, config)
+        # pdb.set_trace()
         calls = response.function_calls or []
+        # pdb.set_trace()
         if not calls:
             print(f"Agent: {response.text}")
             return response.text
@@ -84,6 +89,7 @@ async def run_agent(client: Client, question: str, approve=ask_person, max_steps
             else:
                 output = {"error": "The user declined this action."}
             print(f"  {call.name}({json.dumps(args, ensure_ascii=False)}) -> {str(output)[:160]}")
+            # pdb.set_trace()
             part = types.Part.from_function_response(name=call.name, response=output)
             part.function_response.id = call.id  # say which call this answers
             replies.append(part)
@@ -95,9 +101,50 @@ async def run_agent(client: Client, question: str, approve=ask_person, max_steps
 async def main():
     async with Client(SERVER) as client:
         await run_agent(client, "Which open tickets are high priority, and what is the total amount in them?")
+        print("-"*50, "*"*5, "-"*50)
         await run_agent(client, "What is happening with ticket T-999?")
+        print("-"*50, "*"*5, "-"*50)
         await run_agent(client, "The bank confirmed the refund on T-104. Mark it resolved and note the reason.")
 
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+# How a typical content list looks like: (see the turns between user and model)
+# [Content(
+#   parts=[
+#     Part(
+#       text='Which open tickets are high priority, and what is the total amount in them?'
+#     ),
+#   ],
+#   role='user'
+# ), Content(
+#   parts=[
+#     Part(
+#       function_call=FunctionCall(
+#         args={
+#           'status': 'open'
+#         },
+#         id='call_5333952701005035788',
+#         name='list_tickets'
+#       ),
+#       thought_signature=b"\x12\xa4\x01\n\xa1\x01\x01X\xd5\x07{*y\xbb\xd4)\xd7\x08T\xf0\xc8L\x19\x99\xa6\xbf\x1bN\xa9\xac\x00\xec\xef\x92<\xae\x85yV\xc0e\xd3>O\xc0c\xae\x99i\xab\x8a\xf1\xdb\xc7C\xc8p\xca\x0e\x0b&!:{3~\x12\xc8\x08\x1c\xec&\x10T\xcd\xc1\xb8 'Z\x07\xff$\xdc\xef\x06t'BwzL\xa0\xd1\n\x86a...'
+#     ),
+#   ],
+#   role='model'
+# ), Content(
+#   parts=[
+#     Part(
+#       function_response=FunctionResponse(
+#         id='call_5333952701005035788',
+#         name='list_tickets',
+#         response={
+#           'result': """{"id":"T-101","customer":"Asha Traders","subject":"Invoice INV-2001 charged twice","status":"open","priority":"high","amount":12500}
+# {"id":"T-102","customer":"Blue Kite Cafe","subject":"Cannot download invoice INV-2002","status":"open","priority":"low","amount":1800}
+# {"id":"T-105","customer":"Orbit Fitness","subject":"Wrong GST number on INV-2010","status":"open","priority":"medium","amount":9900}"""
+#         }
+#       )
+#     ),
+#   ],
+#   role='user'
+# )]
